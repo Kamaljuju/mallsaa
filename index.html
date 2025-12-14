@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Kenangan Kita</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar">
+  <h2 class="logo">Kenangan Kita</h2>
+  <ul>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#galeri">Foto</a></li>
+    <li><a href="#cerita">Cerita</a></li>
+  </ul>
+</nav>
+<!-- HOME -->
+<section class="home">
+  <div class="overlay"></div>
+  <div class="home-content" data-aos="fade-up">
+     <h1 id="typing"></h1>
+    <p>di Website kecil ini dibuat untuk menyimpan semua kenangan kita.</p>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section class="gallery-bg">
+  <div class="gallery-overlay"></div>
+
+  <div class="gallery-content">
+    <h2 data-aos="fade-up">Galeri Kenangan</h2>
+
+    <div class="gallery-grid">
+      <!-- 20 FOTO -->
+      <img src="foto/foto1.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto2.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto3.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto4.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto5.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto6.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto7.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto8.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto9.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto10.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto11.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto12.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto13.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto14.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto15.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto16.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto17.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto18.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto19.jpg" onclick="openImage(this.src)">
+      <img src="foto/foto20.jpg" onclick="openImage(this.src)">
+    </div>
+  </div>
+</section>
+
+<!-- POPUP FOTO -->
+<div id="popup" onclick="closeImage()">
+  <img id="popup-img">
+</div>
+<section id="cerita" class="story">
+  <h2>Cerita Kita</h2>
+  <p>
+    selamatt ulang tahunnn🥳🥳semoga sehat selalu yaaa,gak kerasa dari berawal dari candaan bisa sampe sekarang dan sekarang bahka
+    kamu uda 17 tahun ajaa selamatt yaa website ini mungkin akan sering update
+    kalau kita bisa sama-sama teruss kita sama-sama bikin website ini jadi baguss ya
+  </p>
+</section>
+<div id="lightbox" onclick="closeImage()">
+  <img id="lightbox-img">
+</div>
+<footer>
+  <p>Terima kasih sudah menjadi bagian dari hidupku</p>
+</footer>
+<script>
+/* TYPEWRITER */
+const text = "Selamat Datang 🤍";
+let i = 0;
+
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 120);
+  }
+}
+typeWriter();
+
+/* LIGHTBOX */
+function openImage(src) {
+  document.getElementById("lightbox").style.display = "flex";
+  document.getElementById("lightbox-img").src = src;
+}
+
+function closeImage() {
+  document.getElementById("lightbox").style.display = "none";
+}
+
+/* NAVBAR SCROLL */
+window.addEventListener("scroll", () => {
+  const nav = document.getElementById("navbar");
+  nav.style.background =
+    window.scrollY > 50
+      ? "rgba(0,0,0,0.85)"
+      : "rgba(0,0,0,0.6)";
+});
+</script>
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
